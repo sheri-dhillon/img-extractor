@@ -1,0 +1,245 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image Scraper</title>
+  <meta name="description" content="Extract high-quality images from any website. Crawl pages, filter thumbnails, and download selected assets as ZIP or individually." />
+  <link rel="canonical" href="/" />
+  <meta property="og:title" content="Image Scraper — Extract Images from Websites" />
+  <meta property="og:description" content="Extract high-quality images from any website. Crawl pages and download selected assets." />
+  <meta property="og:image" content="/logo.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/logo.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">
+        <a href="/" aria-label="Home">
+          <img src="/logo.svg" alt="Image Scraper logo" class="site-logo-img" />
+        </a>
+      </div>
+      <button class="mobile-menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/">Scrap Images</a>
+        <a class="nav-link" href="/pricing.html">Pricing</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-bg">
+    <div class="hero" role="region" aria-label="Hero">
+      <div class="hero-inner container">
+        <div class="badge">✨ High Quality Website Image Extraction</div>
+        <h1 class="hero-title">Extract high quality images from any <span class="hero-em">website</span> <span class="hero-highlight">in seconds.</span></h1>
+        <p class="hero-desc">Enter a URL and our intelligent engine will crawl pages to gather high-resolution assets for your projects.</p>
+
+        <form id="extractForm" class="hero-form" role="search" aria-label="Extract images from website">
+          <label class="search-pill">
+            <span class="search-icon" aria-hidden="true">🔎</span>
+            <input id="urlInput" type="url" placeholder="Paste website URL (e.g. https://unsplash.com)" required aria-label="Website URL">
+          </label>
+          <button id="fetchBtn" class="btn fetch-btn" type="submit" aria-live="polite" aria-pressed="false">Extract Images</button>
+        </form>
+      </div>
+    </div>
+
+    
+
+    <div class="container">
+      <div id="progressWrapper" class="progress-wrapper hide" aria-live="polite">
+        <div id="progressBar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressText" class="progress-text" id="progressText">Starting...</div>
+        <div class="progress-actions">
+          <button id="retryBtn" class="btn hide">Retry</button>
+          <button id="editBtn" class="btn hide">Edit URL</button>
+          <button id="detailsToggle" class="btn hide">Details</button>
+          <pre id="detailsPre" class="hide details-box"></pre>
+        </div>
+      </div>
+        
+
+        <div class="row actions-row hide">
+          <div class="col actions-col select-buttons">
+            <button id="selectAllBtn" class="btn select-btn">Select All</button>
+            <button id="deselectAllBtn" class="btn deselect-btn">Deselect All</button>
+          </div>
+          <div class="col actions-col format-col">
+            <div class="input-field">
+              <select id="formatSelect">
+                <option value="" selected>Original</option>
+                <option value="png">PNG</option>
+                <option value="jpg">JPG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WEBP</option>
+                <option value="svg">SVG</option>
+              </select>
+              <label>Download format</label>
+            </div>
+          </div>
+          <div class="col actions-col download-col">
+            <button id="downloadSelected" class="btn download-btn">Download Selected (ZIP)</button>
+          </div>
+          <div class="col actions-col selected-count">
+            <div id="selectedCount">0 selected</div>
+          </div>
+        </div>
+
+      <div id="gallery" class="gallery"></div>
+    </div>
+    
+    <section class="features container">
+      <div class="feature"> 
+        <div class="feature-ico"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></div>
+        <div class="feature-body">
+          <h3>Find Every Image</h3>
+          <p>We use many different methods and strategies to find all relevant images on an website. This includes background images, dynamically loaded or embedded images and SVG elements.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-ico"><i class="fa-solid fa-microscope" aria-hidden="true"></i></div>
+        <div class="feature-body">
+          <h3>Automatic Image Analysis</h3>
+          <p>Every discovered image is analysed to find its dimensions, type, size and name. With more advanced features to come in the future.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-ico"><i class="fa-solid fa-wrench" aria-hidden="true"></i></div>
+        <div class="feature-body">
+          <h3>Useful Tools</h3>
+          <p>View all images in a grid or list, search for specific ones by name, filter by type and sort by width, height and other properties to find exactly what you are looking for.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-ico"><i class="fa-solid fa-download" aria-hidden="true"></i></div>
+        <div class="feature-body">
+          <h3>Easy Download</h3>
+          <p>Download individual images or select the ones you want and download them all at once. Alternatively, you can also only copy the URLs to the clipboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq container">
+      <h2 class="faq-title">Frequently asked questions</h2>
+      <p class="faq-sub">If you can't find what you're looking for, <a href="mailto:shehryar.dhillon@gmail.com">write us a message</a> and we'll get back to you.</p>
+
+      <div class="faq-grid">
+        <div class="faq-col">
+          <details>
+            <summary>What is extract.pics?</summary>
+            <div class="faq-body">
+              <p>Extract.pics is an easy to use tool that allows you to extract, view and download images from any public website. Simply paste the URL of the website into the input field and click "Extract" to start the process. After a few seconds you will see most or even all of the images found on the website.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What other tools are available?</summary>
+            <div class="faq-body">
+              <p>In case some images are very bright, you can switch to a dark background to make them more visible. You can use the copy the URL of one or more images by clicking the link icon or the Copy selected URLs button. You can also very easily download individual images or multiple images at once by selecting them and then downloading them all in a ZIP archive.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>How can I download images?</summary>
+            <div class="faq-body">
+              <p>After the extraction process is finished you will find a list of all the images found on the website you entered. You can then use the ⤓ button to download individual images.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>The extraction does not work. Why?</summary>
+            <div class="faq-body">
+              <p>There are several reasons why the extraction might fail. The website you entered might be not be publicly accessible or it might be protected by a login. Very slow or large websites might also cause issues.</p>
+              <p>And sometimes there are a lot of people using extract.pics at the same time which can cause performance issues on our side. In this case you should try again later or try a different website. We are continuously working on improving the performance of our service.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-col">
+          <details>
+            <summary>How can I find specific images?</summary>
+            <div class="faq-body">
+              <p>You can view the found images in a grid or list and explore them by sorting them by name, type, dimensions, width, height or the actual file size. Additionally you can search for images by their name, size or type/file format. This makes it really easy to find exactly the images you need.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is it free?</summary>
+            <div class="faq-body">
+              <p>Yes, extract.pics is free to use without creating an account! There is an hourly and daily limit on the number of extractions you can run to prevent abuse. However, you can extend these limits by creating an account or subscribing to a premium plan.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can I download multiple images at once?</summary>
+            <div class="faq-body">
+              <p>Of course, you can select them by clicking the images and the use the "Download selected" button on the left to download all selected images in a ZIP file. This can take some time depending on how many images you selected. Note that there is a chance that some images cannot be downloaded and won't be included in the ZIP file.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>The download does not work. Why?</summary>
+            <div class="faq-body">
+              <p>Sometimes other websites block the download of images from their website. In this case you can right-click the images and press "Save image as..." or try to open the image in a new tab and download it from there.</p>
+              <p>When trying to download multiple images at once, some images might not be included in the ZIP, because they could not be downloaded. In this case you can try to download them individually. If the download does not work at all, please contact us.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <!-- Preview modal -->
+  <div id="previewModal" class="modal hide" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-content" role="document">
+      <button class="modal-close" aria-label="Close preview">×</button>
+      <div class="modal-inner">
+        <button class="modal-prev" aria-label="Previous image">‹</button>
+        <img id="modalImg" src="" alt="Preview" />
+        <button class="modal-next" aria-label="Next image">›</button>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="toolbar-left">
+          <label for="modalFormatSelect">Format</label>
+          <select id="modalFormatSelect">
+            <option value="">Original</option>
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WEBP</option>
+            <option value="svg">SVG</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button id="modalDownloadBtn" class="btn download-btn">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">Copyright ©2026</div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a class="footer-link" href="/changelog.html">Changelog</a>
+        <a class="footer-link" href="/documentation.html">Documentation</a>
+        <a class="footer-link" href="/imprint.html">Imprint</a>
+        <a class="footer-link" href="/privacy.html">Privacy & cookie policy</a>
+        <a class="footer-link" href="/terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+ 

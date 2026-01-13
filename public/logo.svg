@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="36" viewBox="0 0 160 36">
+  <rect rx="8" width="160" height="36" fill="white" opacity="0"/>
+  <g fill="none" fill-rule="evenodd">
+    <circle cx="18" cy="18" r="14" fill="#7b61ff" />
+    <text x="44" y="24" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="16" fill="#17212a">Image Scraper</text>
+  </g>
+</svg>
